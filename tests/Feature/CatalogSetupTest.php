@@ -16,10 +16,10 @@ class CatalogSetupTest extends TestCase
         $this->seed();
 
         $this->assertDatabaseCount('categories', 4);
-        $this->assertDatabaseCount('products', 8);
+        $this->assertDatabaseCount('products', 26);
 
         $canas = Category::where('slug', 'canas')->firstOrFail();
-        $this->assertCount(2, $canas->products);
+        $this->assertCount(7, $canas->products);
 
         $product = Product::where('slug', 'selmer-s80-c-star-saxofon-alto')->firstOrFail();
         $this->assertSame('Boquillas', $product->category->name);
@@ -31,19 +31,5 @@ class CatalogSetupTest extends TestCase
 
         $this->assertNotNull($product->category);
         $this->assertTrue($product->category->products->contains($product));
-    }
-
-    public function test_productos_route_returns_seeded_products_with_categories(): void
-    {
-        $this->seed();
-
-        $response = $this->getJson('/test-productos');
-
-        $response->assertOk()
-            ->assertJsonCount(8)
-            ->assertJsonFragment([
-                'name' => 'Selmer S80 C* Saxofón Alto',
-                'slug' => 'selmer-s80-c-star-saxofon-alto',
-            ]);
     }
 }

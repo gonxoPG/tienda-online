@@ -46,4 +46,22 @@ class Product extends Model
     {
         return $this->belongsTo(Category::class);
     }
+
+    /**
+     * Get the public URL for the product image, or a default placeholder.
+     */
+    public function imageUrl(): string
+    {
+        if ($this->image) {
+            if (str_starts_with($this->image, 'http://') || str_starts_with($this->image, 'https://')) {
+                return $this->image;
+            }
+
+            if (file_exists(public_path($this->image))) {
+                return asset($this->image);
+            }
+        }
+
+        return asset('images/product-placeholder.svg');
+    }
 }

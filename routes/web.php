@@ -1,14 +1,8 @@
 <?php
 
-use App\Models\Product;
+use App\Http\Controllers\ProductController;
 use Illuminate\Support\Facades\Route;
 
-Route::get('/', function () {
-    return view('welcome');
-});
-
-Route::get('/test-productos', function () {
-    return Product::with('category:id,name,slug')
-        ->orderBy('name')
-        ->get();
-});
+Route::get('/', [ProductController::class, 'index'])->name('home');
+Route::get('/productos', [ProductController::class, 'index'])->name('products.index');
+Route::get('/productos/{product:slug}', [ProductController::class, 'show'])->name('products.show');
