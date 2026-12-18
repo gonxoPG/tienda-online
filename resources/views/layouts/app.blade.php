@@ -60,7 +60,7 @@
                             </a>
                         </li>
                     </ul>
-                    <form class="d-flex" role="search" action="{{ route('products.index') }}" method="GET">
+                    <form class="d-flex me-lg-3 my-2 my-lg-0" role="search" action="{{ route('products.index') }}" method="GET">
                         @if (request()->filled('category'))
                             <input type="hidden" name="category" value="{{ request('category') }}">
                         @endif
@@ -71,6 +71,54 @@
                             </button>
                         </div>
                     </form>
+
+                    <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        @guest
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">
+                                    Iniciar sesión
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="btn btn-outline-warning btn-sm" href="{{ route('register') }}">
+                                    Registrarse
+                                </a>
+                            </li>
+                        @endguest
+
+                        @auth
+                            @if (auth()->user()->isAdmin())
+                                <li class="nav-item">
+                                    <a class="nav-link text-warning fw-semibold {{ request()->routeIs('admin.*') ? 'active' : '' }}" href="{{ route('admin.index') }}">
+                                        <i class="bi bi-shield-lock me-1"></i>Admin
+                                    </a>
+                                </li>
+                            @endif
+
+                            <li class="nav-item dropdown">
+                                <a class="nav-link dropdown-toggle d-flex align-items-center gap-1" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-person-circle"></i>
+                                    <span>{{ auth()->user()->name }}</span>
+                                </a>
+                                <ul class="dropdown-menu dropdown-menu-end">
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('account.show') }}">
+                                            <i class="bi bi-person me-2"></i>Mi cuenta
+                                        </a>
+                                    </li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li>
+                                        <form method="POST" action="{{ route('logout') }}">
+                                            @csrf
+                                            <button type="submit" class="dropdown-item text-danger">
+                                                <i class="bi bi-box-arrow-right me-2"></i>Cerrar sesión
+                                            </button>
+                                        </form>
+                                    </li>
+                                </ul>
+                            </li>
+                        @endauth
+                    </ul>
                 </div>
             </div>
         </nav>
@@ -78,9 +126,16 @@
 
     <main class="flex-grow-1 py-4">
         <div class="container">
+            @if (session('status'))
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    {{ session('status') }}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Cerrar"></button>
+                </div>
+            @endif
+
             @if ($errors->any())
                 <div class="alert alert-warning alert-dismissible fade show" role="alert">
-                    <strong>Revisa los filtros:</strong>
+                    <strong>Revisa los datos enviados:</strong>
                     <ul class="mb-0 mt-1">
                         @foreach ($errors->all() as $error)
                             <li>{{ $error }}</li>
