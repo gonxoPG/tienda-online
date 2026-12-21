@@ -73,6 +73,16 @@
                     </form>
 
                     <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                        <li class="nav-item">
+                            <a class="nav-link position-relative d-inline-flex align-items-center gap-1 {{ request()->routeIs('cart.*') ? 'active' : '' }}" href="{{ route('cart.index') }}">
+                                <i class="bi bi-cart3"></i>
+                                <span>Carrito</span>
+                                <span class="badge rounded-pill text-bg-warning text-dark">
+                                    {{ $navbarCartCount ?? 0 }}
+                                </span>
+                            </a>
+                        </li>
+
                         @guest
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('login') ? 'active' : '' }}" href="{{ route('login') }}">
@@ -104,6 +114,11 @@
                                     <li>
                                         <a class="dropdown-item" href="{{ route('account.show') }}">
                                             <i class="bi bi-person me-2"></i>Mi cuenta
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a class="dropdown-item" href="{{ route('orders.index') }}">
+                                            <i class="bi bi-receipt me-2"></i>Mis pedidos
                                         </a>
                                     </li>
                                     <li><hr class="dropdown-divider"></li>

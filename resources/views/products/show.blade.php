@@ -63,6 +63,40 @@
                         </p>
                     </div>
 
+                    <div class="mb-4">
+                        @if ($product->stock > 0)
+                            <form method="POST" action="{{ route('cart.store') }}" class="row g-2 align-items-center">
+                                @csrf
+                                <input type="hidden" name="product_id" value="{{ $product->id }}">
+                                <div class="col-auto">
+                                    <label for="quantity" class="visually-hidden">Cantidad</label>
+                                    <input
+                                        type="number"
+                                        id="quantity"
+                                        name="quantity"
+                                        value="{{ old('quantity', 1) }}"
+                                        min="1"
+                                        max="{{ $product->stock }}"
+                                        class="form-control @error('quantity') is-invalid @enderror"
+                                        style="width: 90px;"
+                                    >
+                                </div>
+                                <div class="col-auto">
+                                    <button type="submit" class="btn btn-dark">
+                                        <i class="bi bi-cart-plus me-1"></i> Añadir al carrito
+                                    </button>
+                                </div>
+                                @error('quantity')
+                                    <div class="col-12 text-danger small">{{ $message }}</div>
+                                @enderror
+                            </form>
+                        @else
+                            <button type="button" class="btn btn-secondary" disabled>
+                                <i class="bi bi-cart-x me-1"></i> Producto agotado
+                            </button>
+                        @endif
+                    </div>
+
                     <div class="mt-auto pt-3 border-top d-flex flex-wrap gap-2">
                         <a href="{{ route('products.index') }}" class="btn btn-outline-dark">
                             <i class="bi bi-arrow-left me-1"></i> Volver al catálogo

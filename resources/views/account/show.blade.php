@@ -29,6 +29,9 @@
                     </dl>
 
                     <div class="d-flex flex-wrap gap-2 pt-3 border-top">
+                        <a href="{{ route('orders.index') }}" class="btn btn-dark">
+                            <i class="bi bi-receipt me-1"></i> Mis pedidos
+                        </a>
                         <a href="{{ route('products.index') }}" class="btn btn-outline-dark">
                             <i class="bi bi-shop me-1"></i> Ir al catálogo
                         </a>

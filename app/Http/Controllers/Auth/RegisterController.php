@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Auth;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Auth\RegisterRequest;
 use App\Models\User;
+use App\Services\CartService;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\View\View;
@@ -22,7 +23,7 @@ class RegisterController extends Controller
     /**
      * Handle a registration request.
      */
-    public function store(RegisterRequest $request): RedirectResponse
+    public function store(RegisterRequest $request, CartService $cartService): RedirectResponse
     {
         $user = new User([
             'name' => $request->validated('name'),
@@ -34,6 +35,7 @@ class RegisterController extends Controller
 
         Auth::login($user);
         $request->session()->regenerate();
+        $cartService->mergeSessionCartToDatabase($user);
 
         return redirect()
             ->route('account.show')
